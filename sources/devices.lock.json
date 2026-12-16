@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "devices": [
+    {
+      "codename": "selene",
+      "models": ["Redmi 10", "Redmi 10 Prime", "Redmi 10 2022"],
+      "soc": "MT6768/Helio G88",
+      "priority": 1,
+      "source": {
+        "url": "https://github.com/MiCode/Xiaomi_Kernel_OpenSource.git",
+        "branch": "selene-r-oss-update",
+        "revision": "6a5cdd2759876185ce2381313fef9752d7cb56a4",
+        "license": "GPL-2.0"
+      },
+      "required_paths": [
+        "arch/arm64/boot/dts/mediatek/selene.dts",
+        "arch/arm64/boot/dts/mediatek/cust_mt6768_selene_camera.dtsi",
+        "arch/arm64/configs/selene_defconfig",
+        "drivers/misc/mediatek/dws/mt6768/selene.dws",
+        "drivers/misc/mediatek/eccci/port/ccci_swtp_selene.c"
+      ]
+    }
+  ]
+}
