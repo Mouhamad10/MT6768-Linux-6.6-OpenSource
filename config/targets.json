@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "targets": {
+    "selene": {
+      "enabled": true,
+      "label": "Redmi 10 / Prime / 2022",
+      "components": {
+        "kernel": {"enabled": true, "source_lock": "kernel-6.6"},
+        "modules": {"enabled": true, "source_lock": "kernel-modules-6.6"},
+        "connectivity": {"enabled": true, "source_lock": "mt6768-connectivity-6.6"},
+        "board_source": {
+          "enabled": true,
+          "url": "https://github.com/MiCode/Xiaomi_Kernel_OpenSource.git",
+          "revision": "6a5cdd2759876185ce2381313fef9752d7cb56a4"
+        },
+        "external_device_tree": {"enabled": false, "url": "", "revision": ""}
+      },
+      "build": {"enabled": false, "defconfig": "selene_defconfig", "dtb": "selene.dtb"}
+    },
+    "a41": {
+      "enabled": false,
+      "label": "Samsung Galaxy A41",
+      "components": {
+        "kernel": {"enabled": true, "source_lock": "kernel-6.6"},
+        "modules": {"enabled": true, "source_lock": "kernel-modules-6.6"},
+        "connectivity": {"enabled": true, "source_lock": "mt6768-connectivity-6.6"},
+        "board_source": {"enabled": false, "url": "", "revision": ""},
+        "external_device_tree": {"enabled": false, "url": "", "revision": ""}
+      },
+      "build": {"enabled": false, "defconfig": "", "dtb": ""}
+    },
+    "a32": {
+      "enabled": false,
+      "label": "Samsung Galaxy A32 4G",
+      "components": {
+        "kernel": {"enabled": true, "source_lock": "kernel-6.6"},
+        "modules": {"enabled": true, "source_lock": "kernel-modules-6.6"},
+        "connectivity": {"enabled": true, "source_lock": "mt6768-connectivity-6.6"},
+        "board_source": {"enabled": false, "url": "", "revision": ""},
+        "external_device_tree": {"enabled": false, "url": "", "revision": ""}
+      },
+      "build": {"enabled": false, "defconfig": "", "dtb": ""}
+    }
+  }
+}

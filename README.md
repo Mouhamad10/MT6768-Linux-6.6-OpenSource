@@ -20,3 +20,20 @@ python3 tools/audit_device_sources.py
 ```
 
 The platform lock pins the Linux 6.6 and module repositories. The device lock pins board evidence separately so a developer can reproduce exactly which legacy DTS/defconfig is being forward-ported. Auditing a donor does not mean its code has compiled against Linux 6.6.
+
+## Simple target selection
+
+Edit `config/targets.json`. Each target and component has an explicit `enabled: true/false`. A component can use a shared `source_lock`, or its own `url` plus full 40-character `revision`.
+
+Selene is enabled and fully pinned. A41 and A32 are deliberately disabled placeholders: add verified URLs/revisions first, then enable them. This prevents an empty link or an unverified branch name from silently entering a build.
+
+```sh
+# Validate all true/false choices and links without downloading sources
+python3 tools/fetch_target.py --validate-only
+
+# Download and check out every enabled Selene component
+python3 tools/fetch_target.py --target selene --output workspace/selene
+
+# Fetch and verify revisions without checking out the large trees
+python3 tools/fetch_target.py --target selene --output workspace/selene --no-checkout
+```

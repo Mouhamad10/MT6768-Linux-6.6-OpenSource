@@ -4,8 +4,10 @@ on:
     paths:
       - 'sources/platform.lock.json'
       - 'sources/devices.lock.json'
+      - 'config/targets.json'
       - 'tools/audit_platform_sources.py'
       - 'tools/audit_device_sources.py'
+      - 'tools/fetch_target.py'
       - 'tests/**'
       - '.github/workflows/platform-source-audit.yml'
   workflow_dispatch:
@@ -23,6 +25,7 @@ jobs:
         shell: bash
         run: |
           python3 -m unittest discover -s tests -v
+          python3 tools/fetch_target.py --validate-only
           python3 tools/audit_platform_sources.py
           python3 tools/audit_device_sources.py
       - uses: actions/upload-artifact@v4
