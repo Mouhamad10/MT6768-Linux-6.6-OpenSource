@@ -12,6 +12,7 @@ on:
       - 'tools/prepare_target.py'
       - 'tools/audit_selene_evidence.py'
       - 'patches/selene/**'
+      - 'scripts/build_selene_6.6.sh'
       - 'tests/**'
       - '.github/workflows/platform-source-audit.yml'
   workflow_dispatch:
@@ -34,6 +35,12 @@ jobs:
           python3 tools/audit_platform_sources.py
           python3 tools/audit_device_sources.py
           python3 tools/prepare_target.py --target selene --apply-patches
+          bash -n scripts/build_selene_6.6.sh
+          KDIR="$PWD/upstream/kernel-6.6" \
+          MDIR="$PWD/upstream/kernel-modules-6.6" \
+          CDIR="$PWD/upstream/mt6768-connectivity-6.6" \
+          OUT="$PWD/selene-config-output" \
+            scripts/build_selene_6.6.sh config
       - uses: actions/upload-artifact@v4
         with:
           name: platform-source-audit-NOT-FLASHABLE
@@ -53,4 +60,9 @@ jobs:
         with:
           name: selene-prebuilt-evidence-metadata-NOT-FLASHABLE
           path: selene-evidence-audit.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selene-merged-config-NOT-FLASHABLE
+          path: selene-config-output/selene.config
           if-no-files-found: error

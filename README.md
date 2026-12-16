@@ -35,6 +35,18 @@ A user-supplied reference archive proves that this is not a from-zero design: it
 
 The kernel source lock now uses the exact full revision recovered from the working Image. The device-module lock uses the reachable `dev/selene-bringup` successor because the archive reports an abbreviated base revision that is no longer reachable from the advertised refs. This distinction is intentional and audited.
 
+## Selene source build
+
+After `fetch_target.py` materializes the enabled Selene components, use the repository build driver:
+
+```sh
+scripts/build_selene_6.6.sh config
+scripts/build_selene_6.6.sh dtbs
+scripts/build_selene_6.6.sh all
+```
+
+`CLANG_BIN=/path/to/clang/bin` selects an Android-compatible LLVM toolchain. CI currently performs the real five-fragment configuration merge and preserves the resulting `.config`; full Image/module compilation remains a separate acceptance gate. The driver contains no boot packaging, AVB signing or device flashing behavior.
+
 ```sh
 # Validate all true/false choices and links without downloading sources
 python3 tools/fetch_target.py --validate-only
