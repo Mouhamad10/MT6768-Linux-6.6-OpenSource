@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "scope": "reference-only-not-redistributed",
+  "archive": {
+    "name": "selene-6.6-prebuilt.zip",
+    "sha256": "41975158ebe3071c3898d924e02503a0c2d8f9a7cdd7a2339c71d2395e29ba5f",
+    "entries": 1575,
+    "uncompressed_bytes": 174531286,
+    "published_in_repository": false
+  },
+  "artifact_repository": {
+    "head": "b55af0d2c8af13ec7da642b2e22c00409c108f53",
+    "initial_prebuilt_commit": "58cc4373214613ea4eca38b5f1dd09706e2f45b1"
+  },
+  "kernel": {
+    "release": "6.6.144-4k-g9e7deb2ef421",
+    "revision": "9e7deb2ef4217411a0bad8d55e87e8df450eb370",
+    "image_format": "ARM64 Image.gz, 4K pages"
+  },
+  "device_modules": {
+    "reported_base_revision": "b3329d0cfd98",
+    "reproducible_successor_revision": "cc6d46bc70e273cd3329425ad809d479051104cc",
+    "branch": "dev/selene-bringup",
+    "note": "The abbreviated artifact base is no longer reachable from advertised refs; use the pinned successor and review its delta."
+  },
+  "connectivity": {
+    "revision": "f3da62423e7995232d9b07e22f3827829ee94615",
+    "branch": "dev/selene"
+  },
+  "verified_samples": [
+    {"module": "mtk-mmc.ko", "vermagic": "6.6.144-4k-g9e7deb2ef421"},
+    {"module": "system_heap.ko", "vermagic": "6.6.144-4k-g9e7deb2ef421"},
+    {"module": "mediatek-drm.ko", "vermagic": "6.6.144-4k-g9e7deb2ef421"},
+    {"module": "mali_kbase.ko", "vermagic": "6.6.144-4k-g9e7deb2ef421"}
+  ],
+  "boot_contract": {
+    "header_version": 2,
+    "vendor_boot": false,
+    "dtb_format": "DT table",
+    "first_stage_modules": true
+  },
+  "physical_boot_verified_by_this_repository": false,
+  "flashable_release": false
+}

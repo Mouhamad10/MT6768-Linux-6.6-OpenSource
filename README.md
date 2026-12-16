@@ -29,6 +29,12 @@ Selene is enabled and fully pinned. A41 and A32 are deliberately disabled placeh
 
 Selene's build gate is now enabled with the 6.6 module tree's `mgk_64_k66_defconfig` and existing `selene.dts`. CI verifies both paths and applies the repository-owned DTB registration patch. This is source preparation evidence, not yet DTB/Image compilation or boot evidence.
 
+## Existing Selene 6.6 reference
+
+A user-supplied reference archive proves that this is not a from-zero design: it contains an ARM64 Linux `6.6.144-4k-g9e7deb2ef421` Image, a Selene DT table, DTBO and matching MT6768 modules including MMC, DRM, GPU and `system_heap`. The repository records only hashes, revisions and layout facts in `sources/selene-prebuilt-evidence.json`; it does not publish the supplied binaries.
+
+The kernel source lock now uses the exact full revision recovered from the working Image. The device-module lock uses the reachable `dev/selene-bringup` successor because the archive reports an abbreviated base revision that is no longer reachable from the advertised refs. This distinction is intentional and audited.
+
 ```sh
 # Validate all true/false choices and links without downloading sources
 python3 tools/fetch_target.py --validate-only

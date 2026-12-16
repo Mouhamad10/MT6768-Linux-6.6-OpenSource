@@ -4,12 +4,12 @@
     {
       "name": "kernel-6.6",
       "url": "https://gitlab.com/mt6768-dev/kernel-6.6.git",
-      "revision": "6b8fa3c7e38bbd7e08a5b8cfa49879c34f10b4b2"
+      "revision": "9e7deb2ef4217411a0bad8d55e87e8df450eb370"
     },
     {
       "name": "kernel-modules-6.6",
       "url": "https://gitlab.com/mt6768-dev/kernel-modules-6.6.git",
-      "revision": "7628b5e9c3356a3cc780ff097bb2cddd5db91307"
+      "revision": "cc6d46bc70e273cd3329425ad809d479051104cc"
     },
     {
       "name": "mt6768-connectivity-6.6",

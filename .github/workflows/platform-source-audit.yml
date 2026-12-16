@@ -4,11 +4,13 @@ on:
     paths:
       - 'sources/platform.lock.json'
       - 'sources/devices.lock.json'
+      - 'sources/selene-prebuilt-evidence.json'
       - 'config/targets.json'
       - 'tools/audit_platform_sources.py'
       - 'tools/audit_device_sources.py'
       - 'tools/fetch_target.py'
       - 'tools/prepare_target.py'
+      - 'tools/audit_selene_evidence.py'
       - 'patches/selene/**'
       - 'tests/**'
       - '.github/workflows/platform-source-audit.yml'
@@ -28,6 +30,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -v
           python3 tools/fetch_target.py --validate-only
+          python3 tools/audit_selene_evidence.py
           python3 tools/audit_platform_sources.py
           python3 tools/audit_device_sources.py
           python3 tools/prepare_target.py --target selene --apply-patches
@@ -45,4 +48,9 @@ jobs:
         with:
           name: selene-target-preparation-NOT-FLASHABLE
           path: target-preparation.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selene-prebuilt-evidence-metadata-NOT-FLASHABLE
+          path: selene-evidence-audit.json
           if-no-files-found: error
