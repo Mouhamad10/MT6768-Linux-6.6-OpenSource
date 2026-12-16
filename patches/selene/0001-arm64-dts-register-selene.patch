@@ -1,0 +1,21 @@
+From: MT6768 Linux 6.6 OpenSource <noreply@example.invalid>
+Subject: [PATCH] arm64: dts: mediatek: register selene DTB
+
+Make the existing Redmi 10/Prime/2022 Selene device tree selectable by
+the arm64 DT build when CONFIG_ARCH_MEDIATEK is enabled.
+
+---
+ arch/arm64/boot/dts/mediatek/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
+index 111111111111..222222222222 100644
+--- a/arch/arm64/boot/dts/mediatek/Makefile
++++ b/arch/arm64/boot/dts/mediatek/Makefile
+@@ -44,3 +44,4 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-kukui-krane-sku176.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8183-pumpkin.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8192-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt8516-pumpkin.dtb
++dtb-$(CONFIG_ARCH_MEDIATEK) += selene.dtb
+-- 
+2.43.0

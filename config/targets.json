@@ -15,7 +15,14 @@
         },
         "external_device_tree": {"enabled": false, "url": "", "revision": ""}
       },
-      "build": {"enabled": false, "defconfig": "selene_defconfig", "dtb": "selene.dtb"}
+      "build": {
+        "enabled": true,
+        "source_dir": "kernel-modules-6.6",
+        "defconfig": "arch/arm64/configs/mgk_64_k66_defconfig",
+        "dts": "arch/arm64/boot/dts/mediatek/selene.dts",
+        "dtb": "selene.dtb",
+        "patches": ["patches/selene/0001-arm64-dts-register-selene.patch"]
+      }
     },
     "a41": {
       "enabled": false,

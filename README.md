@@ -27,6 +27,8 @@ Edit `config/targets.json`. Each target and component has an explicit `enabled: 
 
 Selene is enabled and fully pinned. A41 and A32 are deliberately disabled placeholders: add verified URLs/revisions first, then enable them. This prevents an empty link or an unverified branch name from silently entering a build.
 
+Selene's build gate is now enabled with the 6.6 module tree's `mgk_64_k66_defconfig` and existing `selene.dts`. CI verifies both paths and applies the repository-owned DTB registration patch. This is source preparation evidence, not yet DTB/Image compilation or boot evidence.
+
 ```sh
 # Validate all true/false choices and links without downloading sources
 python3 tools/fetch_target.py --validate-only
