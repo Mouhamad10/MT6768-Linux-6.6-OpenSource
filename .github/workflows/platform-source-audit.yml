@@ -1,0 +1,50 @@
+name: Platform source audit
+on:
+  push:
+    paths:
+      - 'sources/platform.lock.json'
+      - '.github/workflows/platform-source-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Materialize and verify pinned upstream sources
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, subprocess
+          manifest = json.loads(pathlib.Path('sources/platform.lock.json').read_text())
+          assert manifest['schema'] == 1
+          root = pathlib.Path('upstream')
+          root.mkdir()
+          report = []
+          for source in manifest['sources']:
+              name, url, revision = (source[k] for k in ('name','url','revision'))
+              assert re.fullmatch(r'[a-z0-9-]+', name)
+              assert url.startswith('https://gitlab.com/mt6768-dev/')
+              assert re.fullmatch(r'[0-9a-f]{40}', revision)
+              dest = root / name
+              subprocess.run(['git','init',str(dest)],check=True)
+              subprocess.run(['git','-C',str(dest),'fetch','--depth=1',url,revision],check=True)
+              subprocess.run(['git','-C',str(dest),'checkout','--detach','FETCH_HEAD'],check=True)
+              actual = subprocess.check_output(['git','-C',str(dest),'rev-parse','HEAD'],text=True).strip()
+              assert actual == revision
+              report.append(dict(name=name,revision=actual))
+          makefile = (root/'kernel-6.6'/'Makefile').read_text()
+          version = '.'.join(re.search(r'^'+k+r'\s*=\s*(\d+)',makefile,re.M).group(1) for k in ('VERSION','PATCHLEVEL','SUBLEVEL'))
+          assert version.startswith('6.6.')
+          pathlib.Path('source-audit.json').write_text(json.dumps(dict(sources=report,kernel_version=version,target_version_match=version=='6.6.144',flashable=False),indent=2))
+          print('Verified kernel version:',version)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platform-source-audit-NOT-FLASHABLE
+          path: source-audit.json
+          if-no-files-found: error
